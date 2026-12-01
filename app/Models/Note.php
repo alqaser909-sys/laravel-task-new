@@ -4,11 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Override;
 
 #[Fillable(['user_id','title','content','is_archived'])]
 class Note extends Model
 {
+    use HasFactory;
     #[Override]
     protected function casts(): array
     {
@@ -16,5 +19,8 @@ class Note extends Model
             'user_id'=> 'integer',
             'is_archived'=>'boolean',
         ];
+    }
+    public function tags():BelongsToMany {
+        return $this->belongsToMany(Tag::class,'note_tag','note_id','tag_id');
     }
 }
